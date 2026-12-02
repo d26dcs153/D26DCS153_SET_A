@@ -5,7 +5,6 @@ import club.model.PremiumMembership;
 import club.model.Freezable;
 import club.model.InvalidDurationException;
 import club.model.FreezeLimitException;
-
 public class Main {
 
     public static void main(String[] args) {

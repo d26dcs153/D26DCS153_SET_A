@@ -32,8 +32,8 @@ public class PremiumMembership extends Membership implements Freezable {
 
     @Override
     public void freeze(int days) throws FreezeLimitException {
-        int daysLeft = MAX_FREEZE_DAYS - frozenDays;
-        if (days < 1 || frozenDays + days > MAX_FREEZE_DAYS) {
+        int daysLeft = MAX_FREEZEDAYS - frozenDays;
+        if (days < 1 || frozenDays + days > MAX_FREEZEDAYS) {
             throw new FreezeLimitException(
                 "Freeze limit exceeded: only " + daysLeft + " day(s) left"
             );

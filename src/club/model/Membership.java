@@ -46,10 +46,7 @@ public abstract class Membership {
     }
 
     public String receipt() {
-        return String.format(
-            "%s %s %s %d month(s) Rs. %.2f",
-            id, name, type(), months, totalFee()
-        );
+        return String.format("%s %s %s %d month(s) Rs. %.2f", id, name, type(), months, totalFee());
     }
 
     public static int getCreated() {
