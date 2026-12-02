@@ -1,4 +1,3 @@
-
 package club.app;
 
 import club.model.Membership;
@@ -14,7 +13,6 @@ public class Main {
 
         // Enrollment No: D26DCS153
 
-        // Step 1: Create memberships
         Membership[] members = {
             new BasicMembership("Asha", 3),
             new BasicMembership("Ravi"),
@@ -26,14 +24,12 @@ public class Main {
             System.out.println("Created: " + member.receipt());
         }
 
-        // Step 2: Test invalid duration
         try {
             Membership tina = new BasicMembership("Tina", 0);
         } catch (InvalidDurationException e) {
             System.out.println("Rejected: " + e.getMessage());
         }
 
-        // Step 3: Handle freeze requests
         Membership[] freezeMembers = {
             members[2], members[2], members[3], members[0]
         };
@@ -51,38 +47,25 @@ public class Main {
                 try {
                     f.freeze(freezeDays[i]);
 
-                    System.out.println(
-                        member.getName() + ": frozen "
-                        + freezeDays[i] + " day(s)"
-                    );
+                    System.out.println(member.getName() + ": frozen "+ freezeDays[i] + " day(s)");
 
                 } catch (FreezeLimitException e) {
 
-                    System.out.println(
-                        member.getName() + ": " + e.getMessage()
-                    );
+                    System.out.println(member.getName() + ": " + e.getMessage());
                 }
 
             } else {
 
-                System.out.println(
-                    member.getName()
-                    + ": freezing not available for "
-                    + member.type()
-                );
+                System.out.println(member.getName()+ ": freezing not available for "+ member.type());
             }
         }
-
-        // Step 4: Display summary
         double total = 0;
 
         for (Membership member : members) {
             total += member.totalFee();
         }
 
-        System.out.println(
-            "Memberships created: " + Membership.getCreated()
-        );
+        System.out.println("Memberships created: " + Membership.getCreated());
 
         System.out.printf("Total fees: Rs. %.2f%n", total);
     }
